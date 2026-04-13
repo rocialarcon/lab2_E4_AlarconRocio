@@ -28,6 +28,7 @@ SPDX-License-Identifier: MIT
 
 /** @file alumno.c
  ** @brief Implementacion de la funcion de serializacion de los datos del alumno
+ ** @author Rocio Alarcon
  **/
 
 /* === Headers files inclusions ================================================================ */
@@ -51,10 +52,26 @@ static int SerializarNumero(const char * clave, int valor, char * cadena, size_t
 
 /* === Private function definitions ============================================================ */
 
+/** 
+ * @brief Funcion interna paara serializar un campo de texto en formato JSON.
+ * @param clave Nombre del campo.
+ * @param cadena Arreglo donde se guardara el texto resultante.
+ * @param espacio Cantidad de bytes disponibles en el arreglo.
+ * @return La cantidad de caracteres escritos.
+ */
 static int SerializarTexto(const char * clave, const char * valor, char * cadena, size_t espacio) {
     return snprintf(cadena, espacio, "\"%s\":\"%s\"", clave, valor);
 }
-static int SerializarNumero(const char * clave, int valor, char * cadena, size_t espacio){
+
+/** 
+ * @brief Funcion interna para serializar un campo numerico en formato JSON.
+ * @param clave Nombre del campo.
+ * @param valor Numero entero a gaurdar.
+ * @param cadena Arreglo donde se guardara el texto resultante.
+ * @param espacio Cantidad de bytes disponibles en el arreglo.
+ * @return La cantidad dde carcteres escritos.
+ */
+static int SerializarNumero(const char * clave, int valor, char * cadena, size_t espacio) {
     return snprintf(cadena, espacio, "\"%s\":%d", clave, valor);
 }
 /* === Public function implementation ========================================================== */

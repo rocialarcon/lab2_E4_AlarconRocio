@@ -31,6 +31,7 @@ SPDX-License-Identifier: MIT
 
 /** @file alumno.h
  ** @brief Declaraciones piblicas del tipo alumno y su funcion de serializacion
+ ** @author Rocio Alarcon
  **/
 
 /* === Headers files inclusions ==================================================================================== */
